@@ -1,27 +1,59 @@
 import { User } from "lucide-react";
 import fathersDayImg from "@assets/image_1782025162604.png";
+import womenImg from "@assets/image_1782028112048.png";
 import { type ArticleData } from "@/components/article-modal";
 
 const opinionArticles: (ArticleData & { id: number; color?: string; image?: string })[] = [
   {
     id: 1,
     title: "The Figure of Being a Father Figure",
-    category: "OPINION",
-    excerpt: "A deep dive into the evolving role of fathers and the enduring impact they have on our lives and choices.",
-    author: "Maria Santos",
-    date: "June 18, 2025",
+    category: "FEATURE",
+    excerpt: "Every June of the year, people spend looking at the calendar realizing the moment of 'celebration' for father's day.",
+    author: "Mar Andre C. Buhisan",
+    date: "June 2026",
     image: fathersDayImg,
-    content: `Every June, we celebrate the men who shaped us — those who stayed, who sacrificed, and who led by quiet example. But what does it mean to be a "father figure" beyond biology?\n\nFor many students here at St. Michael's College, a father figure isn't always a biological father. He's a teacher who stayed after class, an uncle who showed up, a coach who believed in you when no one else did.\n\nFatherhood, in its truest form, is presence. It is not measured in gifts or grand gestures, but in the small, consistent acts of love that build a child's world.\n\nThis Father's Day, let us celebrate not just the fathers we were given, but the ones who chose us — and the ones we are still becoming.\n\nHappy Father's Day.`
+    content: `Every June of the year, people spend looking at the calendar daily realizing the moment of 'celebration' for father's day. Social media feeds flood with curated photographs and affectionate paragraphs. It is a beautiful, necessary burst of gratitude.
+
+Then one ask themselves: When a father pours his entire life into building a stage for his children to stand on, what happens to the buried fragments of his own?
+
+The deeply romanticized narrative of fatherhood is one of beautiful, seamless sacrifice—the idea that a man can willingly lay down his own ambitions, hobbies, and identity to become a provider, and feel nothing but absolute joy in the erasure of himself.
+
+But the human heart is rarely that simple.
+
+The heavy truth is that fathers are not born as anchors; they are molded into them by necessity.
+
+The love between a father and a child is often heavy because it is laced with this quiet debt. Father's Day, then, is not just about saying "thank you" for the things given.
+
+It is a somber, deeply reverent acknowledgment of the things lost. It is looking at the man who built your world and recognizing that the highest mountain you stand on was carved out of the valley of his forgotten self.
+
+Happy Father's Day.
+
+By: Mar Andre C. Buhisan
+Graphics by: Krystel Carpentero`
   },
   {
     id: 2,
-    title: "Why Campus Journalism Still Matters in the Age of Social Media",
+    title: "This world is nothing without you",
     category: "EDITORIAL",
-    excerpt: "In an era of instant gratification and viral fake news, the structured rigor of campus publications is more crucial than ever.",
-    author: "Editorial Board",
-    date: "May 5, 2025",
-    color: "from-slate-800 to-slate-900",
-    content: `In an age where anyone can publish anything in seconds, why does campus journalism still matter?\n\nBecause rigor matters. Because truth requires effort. Because the discipline of verifying facts, seeking multiple sources, and writing with clarity is not a relic — it's a lifeline.\n\nViral content is easy. Honest reporting is hard. And students who commit to the latter are doing something quietly radical: they are choosing truth over traffic.\n\nAt Banwag, we don't chase what's trending. We report what's true, what's relevant, and what the SMC community deserves to know. We train not just writers, but thinkers.\n\nIn a world of noise, campus journalism is a school for discernment. And the world needs discernment now more than ever.`
+    excerpt: "In an era of inequality and silence, this world is a testament to why women are worthy of celebration.",
+    author: "Gwen S. Epe",
+    date: "March 8, 2026",
+    image: womenImg,
+    content: `Who am I without the women in my life?
+
+Who are you without a woman?
+
+Have you ever asked the same questions to yourself?
+
+I can't help but reflect on how valuable women really are. And no, it is not a statement to claim that women are above other genders, nor that women are of more worth than others, but it is a truth that culture and society fail to recognize.
+
+Dear woman, you are not just a victim, you are a victor. You are deserving of this celebration not just because you showed up with strength, but far more than that, you are YOU.
+
+This world is nothing without you.
+
+Karapat-dapat ka, tayo, mga babae, na ipagdiriwang hindi dahil babae lang tayo, inaabuso, minaltrato, dinurog ang dignidad at pagkatao; karapat-dapat tayong ipagdiriwang dahil babae tayo. May Karapatan. May paninindigan. May pangarap. May silbi. May puso. May buhay.
+
+By: Gwen S. Epe`
   }
 ];
 
@@ -53,19 +85,18 @@ export default function OpinionSection({ onOpenArticle }: OpinionSectionProps) {
             className="group relative flex flex-col md:flex-row bg-card rounded-xl overflow-hidden border border-border shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1 cursor-pointer h-full"
             data-testid={`opinion-card-${article.id}`}
           >
-            {/* Image Side */}
             <div className="w-full md:w-2/5 h-64 md:h-auto shrink-0 relative">
               {article.image ? (
-                <div
-                  className="absolute inset-0 bg-cover bg-center"
-                  style={{ backgroundImage: `url(${article.image})` }}
+                <img
+                  src={article.image}
+                  alt={article.title}
+                  className="absolute inset-0 w-full h-full object-cover"
                 />
               ) : (
                 <div className={`absolute inset-0 bg-gradient-to-br ${article.color}`} />
               )}
             </div>
 
-            {/* Content Side */}
             <div className="p-6 md:p-8 flex flex-col flex-grow justify-center bg-card">
               <div className="mb-4">
                 <span className="text-xs font-bold text-primary tracking-widest uppercase">

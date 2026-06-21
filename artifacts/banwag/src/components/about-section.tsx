@@ -1,4 +1,4 @@
-import { Feather } from "lucide-react";
+import banwagLogo from "@assets/image_1782028053877.png";
 
 export default function AboutSection() {
   return (
@@ -6,9 +6,11 @@ export default function AboutSection() {
       <div className="container mx-auto px-4 md:px-6 lg:px-8">
         <div className="max-w-4xl mx-auto flex flex-col md:flex-row gap-10 md:gap-16 items-start">
           <div className="shrink-0 flex flex-col items-center md:items-start gap-3">
-            <div className="w-16 h-16 rounded-full bg-primary flex items-center justify-center">
-              <Feather className="w-8 h-8 text-white" />
-            </div>
+            <img
+              src={banwagLogo}
+              alt="The Banwag Publication"
+              className="w-24 h-24 object-contain"
+            />
             <span className="text-xs font-bold tracking-widest text-muted-foreground uppercase">Est. 2022</span>
           </div>
 

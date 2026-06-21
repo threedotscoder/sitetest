@@ -1,5 +1,6 @@
 import { SiFacebook, SiInstagram, SiGithub } from "react-icons/si";
-import { Feather, Mail } from "lucide-react";
+import { Mail } from "lucide-react";
+import banwagLogo from "@assets/image_1782028053877.png";
 
 export default function Footer() {
   return (
@@ -10,9 +11,11 @@ export default function Footer() {
           {/* Brand */}
           <div className="flex flex-col gap-4 lg:col-span-1">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-full bg-primary flex items-center justify-center shrink-0">
-                <Feather className="w-5 h-5 text-white" />
-              </div>
+              <img
+                src={banwagLogo}
+                alt="The Banwag Publication"
+                className="w-14 h-14 object-contain shrink-0"
+              />
               <h2 className="text-xl font-black tracking-tight leading-none">
                 THE BANWAG<br />PUBLICATION
               </h2>
