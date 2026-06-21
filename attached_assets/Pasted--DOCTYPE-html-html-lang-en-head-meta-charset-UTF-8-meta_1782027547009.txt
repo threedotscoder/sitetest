@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Banwag Publication</title>
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+
+    /* Smooth fade animation */
+    .fade-in {
+      animation: fadeIn 0.8s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px);}
+      to { opacity: 1; transform: translateY(0);}
+    }
+
+    /* Card hover */
+    .card-hover:hover {
+      transform: translateY(-6px) scale(1.02);
+      transition: 0.3s ease;
+    }
+
+    /* Modal */
+    .modal {
+      display: none;
+    }
+    .modal.active {
+      display: flex;
+    }
+  </style>
+</head>
+
+<body class="bg-gradient-to-br from-white via-blue-50 to-yellow-100 text-gray-900">
+
+<!-- ================= NAVBAR ================= -->
+<header class="fixed w-full top-5 z-50 flex justify-center">
+  <div class="backdrop-blur-md bg-white/30 px-6 py-3 rounded-full flex items-center gap-6 shadow-lg">
+
+    <!-- Search -->
+    <input 
+      type="text" 
+      placeholder="Search articles..."
+      class="bg-white/50 px-4 py-2 rounded-full outline-none text-sm w-40 focus:w-64 transition-all"
+    />
+
+    <!-- Links -->
+    <nav class="hidden md:flex gap-6 text-sm font-semibold">
+      <a href="#" class="text-blue-600 border-b-2 border-blue-600">HOME</a>
+      <a href="#">NEWS</a>
+      <a href="#">FEATURE</a>
+      <a href="#">EDITORIAL</a>
+      <a href="#">SPORTS</a>
+      <a href="#">LITERARY</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ================= HERO ================= -->
+<section class="h-screen flex flex-col justify-center items-center text-center bg-[#0d0e15] text-white px-6">
+  <h1 class="text-5xl font-extrabold mb-4 fade-in">BANWAG</h1>
+  <p class="text-lg opacity-80 fade-in">Grounded by truth, guided by faith.</p>
+</section>
+
+<!-- ================= ARTICLES ================= -->
+<section class="px-6 py-16 max-w-7xl mx-auto">
+
+  <h2 class="text-3xl font-bold mb-10">Latest Stories</h2>
+
+  <div class="grid md:grid-cols-3 gap-8">
+
+    <!-- FEATURE -->
+    <div class="bg-white rounded-xl shadow card-hover cursor-pointer fade-in"
+         onclick="openArticle('feature')">
+      <img src="/mnt/data/250f26e6-57d7-46a1-b705-0a1e457ffc25.png" class="rounded-t-xl">
+      <div class="p-5">
+        <span class="text-blue-600 text-xs font-bold">FEATURE</span>
+        <h3 class="font-bold text-lg mt-2">The figure of being a Father figure</h3>
+      </div>
+    </div>
+
+    <!-- NEWS -->
+    <div class="bg-white rounded-xl shadow card-hover cursor-pointer fade-in"
+         onclick="openArticle('news')">
+      <img src="/mnt/data/5ae69ee5-7df7-493f-9340-d0cc6d5ec1eb.png" class="rounded-t-xl">
+      <div class="p-5">
+        <span class="text-blue-600 text-xs font-bold">NEWS</span>
+        <h3 class="font-bold text-lg mt-2">Araw sa pag-sigaw ng kalayaan</h3>
+      </div>
+    </div>
+
+    <!-- EDITORIAL -->
+    <div class="bg-white rounded-xl shadow card-hover cursor-pointer fade-in"
+         onclick="openArticle('editorial')">
+      <img src="/mnt/data/df0d8de6-be7b-431d-b761-00cd3cdba322.png" class="rounded-t-xl">
+      <div class="p-5">
+        <span class="text-blue-600 text-xs font-bold">EDITORIAL</span>
+        <h3 class="font-bold text-lg mt-2">This world is nothing without you</h3>
+      </div>
+    </div>
+
+    <!-- SPORTS -->
+    <div class="bg-white rounded-xl shadow card-hover cursor-pointer fade-in"
+         onclick="openArticle('sports')">
+      <img src="/mnt/data/c41992fd-6a82-49aa-ae15-377ff771c123.png" class="rounded-t-xl">
+      <div class="p-5">
+        <span class="text-blue-600 text-xs font-bold">SPORTS</span>
+        <h3 class="font-bold text-lg mt-2">Editor-in-Chief Message</h3>
+      </div>
+    </div>
+
+    <!-- FEATURE 2 -->
+    <div class="bg-white rounded-xl shadow card-hover cursor-pointer fade-in"
+         onclick="openArticle('pageant')">
+      <img src="/mnt/data/43cbb0f8-ca32-4011-8b52-7547e3b6afe1.png" class="rounded-t-xl">
+      <div class="p-5">
+        <span class="text-blue-600 text-xs font-bold">FEATURE</span>
+        <h3 class="font-bold text-lg mt-2">Miss Buru-un 2026 Winner</h3>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ================= MODAL ================= -->
+<div id="modal" class="modal fixed inset-0 bg-black/70 items-center justify-center p-6">
+
+  <div class="bg-white max-w-3xl w-full rounded-xl overflow-auto max-h-[90vh] p-6 fade-in">
+    <button onclick="closeModal()" class="mb-4 text-red-500">Close</button>
+
+    <img id="modal-img" class="w-full rounded mb-4">
+
+    <h2 id="modal-title" class="text-2xl font-bold mb-4"></h2>
+
+    <p id="modal-content" class="leading-relaxed text-gray-700"></p>
+  </div>
+</div>
+
+<!-- ================= ABOUT ================= -->
+<section class="px-6 py-16 bg-white">
+  <h2 class="text-3xl font-bold mb-6">Know About Us</h2>
+  <p class="max-w-3xl text-gray-700">
+    Banwag is the official student publication of St. Michael’s College of Iligan, Inc.
+    We are committed to delivering truthful, relevant, and student-centered journalism.
+    Guided by faith and grounded in truth, we amplify voices that matter.
+  </p>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer class="bg-[#0d0e15] text-white px-6 py-10">
+  <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-6">
+
+    <div>
+      <h3 class="font-bold mb-3">Privacy Policy</h3>
+      <p class="text-sm opacity-70">
+        We respect your privacy. Any data collected through this website will be used solely
+        for improving user experience and communication.
+      </p>
+    </div>
+
+    <div>
+      <h3 class="font-bold mb-3">Contact</h3>
+      <p class="text-sm opacity-70">smc.banwag22@gmail.com</p>
+    </div>
+
+  </div>
+</footer>
+
+<!-- ================= JS ================= -->
+<script>
+const articles = {
+  feature: {
+    title: "The figure of being a Father figure",
+    img: "/mnt/data/250f26e6-57d7-46a1-b705-0a1e457ffc25.png",
+    content: `Every June... Happy Father’s Day.`
+  },
+
+  news: {
+    title: "Araw sa pag-sigaw ng kalayaan",
+    img: "/mnt/data/5ae69ee5-7df7-493f-9340-d0cc6d5ec1eb.png",
+    content: `Taon-taon... tayo ay hindi Pinoy lamang.`
+  },
+
+  editorial: {
+    title: "This world is nothing without you",
+    img: "/mnt/data/df0d8de6-be7b-431d-b761-00cd3cdba322.png",
+    content: `Who am I without the women in my life...`
+  },
+
+  sports: {
+    title: "Editor-in-Chief Message",
+    img: "/mnt/data/c41992fd-6a82-49aa-ae15-377ff771c123.png",
+    content: `First and foremost... signing off.`
+  },
+
+  pageant: {
+    title: "Miss Buru-un 2026 Winner",
+    img: "/mnt/data/43cbb0f8-ca32-4011-8b52-7547e3b6afe1.png",
+    content: `Congratulations, Queen Ericka Rain Chavez...`
+  }
+};
+
+function openArticle(key) {
+  document.getElementById("modal").classList.add("active");
+
+  document.getElementById("modal-title").innerText = articles[key].title;
+  document.getElementById("modal-img").src = articles[key].img;
+  document.getElementById("modal-content").innerText = articles[key].content;
+}
+
+function closeModal() {
+  document.getElementById("modal").classList.remove("active");
+}
+</script>
+
+</body>
+</html>
