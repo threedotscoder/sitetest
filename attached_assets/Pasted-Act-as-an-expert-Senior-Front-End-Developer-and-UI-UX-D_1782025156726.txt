@@ -1,0 +1,57 @@
+Act as an expert Senior Front-End Developer and UI/UX Designer. Your task is to write clean, production-ready, and fully responsive HTML, Tailwind CSS, and JavaScript code for a modern campus journalism.
+### 1. Design System & Aesthetics
+- **Color Palette:** 
+  - Primary Dark: Deep midnight blue/dark slate (#0d0e15 or similar) for the hero section background and the footer container.
+  - Accent Color: Vibrant royal blue for category markers, active states, and borders.
+  - Background: A soft, off-white/light gray tint for the main content area to provide high contrast against the dark elements.
+  - Text: Stark white over dark backgrounds; deep charcoal/black for text on light backgrounds.
+- **Typography:** Modern, clean sans-serif (e.g., Inter, Montserrat, or Roboto). Bold, punchy titles for editorial heads.
+- **Layout Feel:** Highly scannable, card-based grid structures, clean borders, and generous white space.
+
+### 2. Header & Navigation 
+- A floating, pill-shaped navigation bar centered near the top with a subtle backdrop blur or semi-transparent gray background.
+- Left side: An integrated search bar icon and input field inside the pill.
+- Center/Right side: Navigation links for categories: HOME, NEWS, SPORTS, OPINION, FEATURE, SCI-TECH, EXPLAINER, LITERARY, CARTOON.
+- Implement an active state indicator (e.g., a thick blue underline under the active category link, as seen on "HOME" in image_42897d.png and "EXPLAINER" in image_428585.png).
+
+### 3. Hero Section (Feature/Opinion Showcase)
+- Implement a massive, immersive dark-themed carousel/showcase area just below the navbar.
+- Left and right navigation arrows (< and >) aligned vertically center-sides.
+- Bottom-left alignment for typography: 
+  - A pill-shaped category tag (e.g., "OPINION") with a white background and dark bold text.
+  - A large, prominent headline (e.g., "𝐓𝐡𝐞 𝐟𝐢𝐠𝐮𝐫𝐞 𝐨𝐟 𝐛𝐞𝐢𝐧𝐠 𝐚 𝐅𝐚𝐭𝐡𝐞𝐫 𝐟𝐢𝐠𝐮𝐫𝐞").
+  - A short subheadline/excerpt.
+  - Author byline with a circular placeholder avatar, author name, and date.
+- Bottom-right: A clean, outlined action button that says "READ MORE".
+
+### 4. Main Feed & Content Sections
+- Below the hero, include a utility bar containing:
+  - An "EXPAND" dropdown toggle on the left.
+  - A centered "LATEST" status pill.
+  - A "FEELING LUCKY" randomized button on the far right featuring a small icon (e.g., a coin).
+- Build the "NEWS" section layout:
+  - A sharp section block header with a deep blue background badge saying "NEWS", extending into a solid horizontal rule divider line across the page width.
+  - Below the divider, a grid layout showcasing article cards with large imagery, sharp border-radius corners, bold headlines, and author metadata.
+
+### 5. Lower Section & Footer (Inspired by image_428585.png)
+Create a large, rounded-corner dark footer block identical to the structure. It must contain:
+- **"Know About Us" / Brand Column (Left):** 
+  - A minimalist logo placeholder ("The Banwag Publication" style with a small leaf/feather icon).
+  - A descriptive paragraph: "Grounded by Truth, Guided by Faith."
+  - Social media icon links below the paragraph (GitHub, Facebook, Instagram style icons).
+- **Newsletter Subscription (Center):** 
+  - A "Subscribe to our newsletter" header.
+  - An inline dark email input box with a sleek, pill-shaped white "SUBSCRIBE" button nested inside or right next to it.
+- **Links Columns (Right):**
+  - **The Banwag Publication / Corporate:** "About Us", "Contact Us", "Privacy Policy".
+  - **Quick Links:** "Volunteer", "Subscribe".
+- **Copyright (Bottom Center):** A dim, small text line centered at the absolute bottom stating: "© The Banwag Publication 2026. All rights reserved."
+
+Ensure all components are completely responsive for mobile screens, collapsing the desktop nav pill into a hamburger menu, and wrapping the footer columns into a single-column stack.
+
+
+
+
+
+
+
