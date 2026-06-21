@@ -9,8 +9,8 @@ const heroSlides = [
     category: "OPINION",
     title: "The Figure of Being a Father Figure",
     excerpt: "Exploring the profound impact of fatherhood in modern society and the enduring legacy of a father's guidance.",
-    author: "Maria Santos",
-    date: "June 18, 2025",
+    author: "Mar Andre C. Buhisan",
+    date: "June 2026",
     image: fathersDayImg,
   },
   {
