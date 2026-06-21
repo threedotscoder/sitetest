@@ -1,12 +1,12 @@
 import { SiFacebook, SiInstagram, SiGithub } from "react-icons/si";
-import { Feather } from "lucide-react";
+import { Feather, Mail } from "lucide-react";
 
 export default function Footer() {
   return (
     <footer className="mt-24 px-4 md:px-6 lg:px-8 pb-8">
       <div className="bg-[#0d0e15] rounded-3xl text-white p-8 md:p-12 lg:p-16 w-full max-w-[1400px] mx-auto">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-8">
-          
+
           {/* Brand */}
           <div className="flex flex-col gap-4 lg:col-span-1">
             <div className="flex items-center gap-3">
@@ -14,7 +14,7 @@ export default function Footer() {
                 <Feather className="w-5 h-5 text-white" />
               </div>
               <h2 className="text-xl font-black tracking-tight leading-none">
-                THE BANWAG<br/>PUBLICATION
+                THE BANWAG<br />PUBLICATION
               </h2>
             </div>
             <p className="text-sm text-white/70 italic mt-2">
@@ -40,13 +40,13 @@ export default function Footer() {
               Get the latest stories delivered to your inbox.
             </p>
             <form className="mt-2 flex flex-col sm:flex-row gap-3 relative" onSubmit={(e) => e.preventDefault()}>
-              <input 
-                type="email" 
-                placeholder="Email address" 
+              <input
+                type="email"
+                placeholder="Email address"
                 required
                 className="flex-grow bg-white/10 border border-white/20 rounded-full px-6 py-4 text-white placeholder:text-white/50 focus:outline-none focus:ring-2 focus:ring-primary focus:bg-white/15 transition-all"
               />
-              <button 
+              <button
                 type="submit"
                 className="bg-white text-[#0d0e15] font-bold tracking-widest px-8 py-4 rounded-full hover:bg-primary hover:text-white transition-colors uppercase text-sm shrink-0 sm:absolute sm:right-1 sm:top-1 sm:bottom-1 sm:py-0"
                 data-testid="subscribe-button"
@@ -73,8 +73,29 @@ export default function Footer() {
 
         </div>
 
+        {/* Privacy Policy + Contact row */}
+        <div className="mt-12 pt-8 border-t border-white/10 grid grid-cols-1 md:grid-cols-2 gap-8">
+          <div>
+            <h4 className="text-sm font-bold text-white/50 uppercase tracking-wider mb-3">Privacy Policy</h4>
+            <p className="text-sm text-white/50 leading-relaxed">
+              We respect your privacy. Any data collected through this website will be used solely
+              for improving user experience and communication.
+            </p>
+          </div>
+          <div>
+            <h4 className="text-sm font-bold text-white/50 uppercase tracking-wider mb-3">Contact</h4>
+            <a
+              href="mailto:smc.banwag22@gmail.com"
+              className="flex items-center gap-2 text-sm text-white/50 hover:text-primary transition-colors"
+            >
+              <Mail className="w-4 h-4 shrink-0" />
+              smc.banwag22@gmail.com
+            </a>
+          </div>
+        </div>
+
         {/* Copyright */}
-        <div className="mt-16 pt-8 border-t border-white/10 text-center">
+        <div className="mt-8 pt-6 border-t border-white/5 text-center">
           <p className="text-xs text-white/40">
             © The Banwag Publication 2026. All rights reserved.
           </p>
