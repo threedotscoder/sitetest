@@ -1,4 +1,4 @@
-import { SiFacebook, SiInstagram, SiGithub } from "react-icons/si";
+import { SiFacebook, SiGmail, SiGithub } from "react-icons/si";
 import { Mail } from "lucide-react";
 import banwagLogo from "@assets/image_1782028053877.png";
 
@@ -6,7 +6,7 @@ export default function Footer() {
   return (
     <footer className="mt-24 px-4 md:px-6 lg:px-8 pb-8">
       <div className="bg-[#0d0e15] rounded-3xl text-white p-8 md:p-12 lg:p-16 w-full max-w-[1400px] mx-auto">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12 lg:gap-8">
 
           {/* Brand */}
           <div className="flex flex-col gap-4 lg:col-span-1">
@@ -24,13 +24,27 @@ export default function Footer() {
               "Grounded by Truth, Guided by Faith."
             </p>
             <div className="flex gap-4 mt-4">
-              <a href="#" className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-primary transition-colors text-white" aria-label="Facebook">
+              <a
+                href="https://www.facebook.com/smciligan.banwag"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-primary transition-colors text-white"
+                aria-label="Facebook"
+              >
                 <SiFacebook className="w-4 h-4" />
               </a>
-              <a href="#" className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-primary transition-colors text-white" aria-label="Instagram">
-                <SiInstagram className="w-4 h-4" />
+              <a
+                href="mailto:smc.banwag2022@my.smciligan.edu.ph"
+                className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-red-500 transition-colors text-white"
+                aria-label="Gmail"
+              >
+                <SiGmail className="w-4 h-4" />
               </a>
-              <a href="#" className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-primary transition-colors text-white" aria-label="GitHub">
+              <a
+                href="#"
+                className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-primary transition-colors text-white"
+                aria-label="GitHub"
+              >
                 <SiGithub className="w-4 h-4" />
               </a>
             </div>
@@ -59,25 +73,17 @@ export default function Footer() {
             </form>
           </div>
 
-          {/* Links */}
-          <div className="grid grid-cols-2 gap-8 lg:col-span-1">
-            <div className="flex flex-col gap-4">
-              <h4 className="text-sm font-bold text-white/50 uppercase tracking-wider mb-2">Corporate</h4>
-              <a href="#" className="text-sm hover:text-primary transition-colors">About Us</a>
-              <a href="#" className="text-sm hover:text-primary transition-colors">Contact Us</a>
-              <a href="#" className="text-sm hover:text-primary transition-colors">Privacy Policy</a>
-            </div>
-            <div className="flex flex-col gap-4">
-              <h4 className="text-sm font-bold text-white/50 uppercase tracking-wider mb-2">Quick Links</h4>
-              <a href="#" className="text-sm hover:text-primary transition-colors">Volunteer</a>
-              <a href="#" className="text-sm hover:text-primary transition-colors">Subscribe</a>
-            </div>
-          </div>
-
         </div>
 
-        {/* Privacy Policy + Contact row */}
-        <div className="mt-12 pt-8 border-t border-white/10 grid grid-cols-1 md:grid-cols-2 gap-8">
+        {/* Corporate Links row */}
+        <div className="mt-12 pt-8 border-t border-white/10 grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div className="flex flex-col gap-4">
+            <h4 className="text-sm font-bold text-white/50 uppercase tracking-wider mb-2">Corporate</h4>
+            <a href="#" className="text-sm hover:text-primary transition-colors">About Us</a>
+            <a href="#" className="text-sm hover:text-primary transition-colors">Contact Us</a>
+            <a href="#" className="text-sm hover:text-primary transition-colors">Privacy Policy</a>
+          </div>
+
           <div>
             <h4 className="text-sm font-bold text-white/50 uppercase tracking-wider mb-3">Privacy Policy</h4>
             <p className="text-sm text-white/50 leading-relaxed">
@@ -85,6 +91,7 @@ export default function Footer() {
               for improving user experience and communication.
             </p>
           </div>
+
           <div>
             <h4 className="text-sm font-bold text-white/50 uppercase tracking-wider mb-3">Contact</h4>
             <a

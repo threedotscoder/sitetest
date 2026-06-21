@@ -34,7 +34,7 @@ Graphics by: Krystel Carpentero`
   {
     id: 2,
     title: "This world is nothing without you",
-    category: "EDITORIAL",
+    category: "FEATURE",
     excerpt: "In an era of inequality and silence, this world is a testament to why women are worthy of celebration.",
     author: "Gwen S. Epe",
     date: "March 8, 2026",
@@ -59,11 +59,13 @@ By: Gwen S. Epe`
 
 function SectionHeader({ title }: { title: string }) {
   return (
-    <div className="flex items-center w-full mb-8">
-      <div className="bg-primary text-primary-foreground px-6 py-2 font-black text-xl tracking-wider uppercase shrink-0">
+    <div className="flex items-center w-full mb-8 gap-4">
+      <div className="bg-gradient-to-r from-amber-400 to-yellow-500 text-black px-8 py-2.5 font-black text-lg tracking-wider uppercase rounded-full shadow-md shrink-0 flex items-center gap-2">
+        <span>★</span>
         {title}
+        <span>★</span>
       </div>
-      <div className="h-1 bg-primary w-full flex-grow"></div>
+      <div className="h-0.5 bg-gradient-to-r from-amber-400 to-transparent flex-grow rounded-full"></div>
     </div>
   );
 }

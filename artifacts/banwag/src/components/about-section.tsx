@@ -6,12 +6,13 @@ export default function AboutSection() {
       <div className="container mx-auto px-4 md:px-6 lg:px-8">
         <div className="max-w-4xl mx-auto flex flex-col md:flex-row gap-10 md:gap-16 items-start">
           <div className="shrink-0 flex flex-col items-center md:items-start gap-3">
-            <img
-              src={banwagLogo}
-              alt="The Banwag Publication"
-              className="w-24 h-24 object-contain"
-            />
-            <span className="text-xs font-bold tracking-widest text-muted-foreground uppercase">Est. 2022</span>
+            <div className="w-24 h-24 rounded-full overflow-hidden bg-gradient-to-br from-amber-50 to-blue-50 flex items-center justify-center shadow-md border border-amber-100">
+              <img
+                src={banwagLogo}
+                alt="The Banwag Publication"
+                className="w-20 h-20 object-contain"
+              />
+            </div>
           </div>
 
           <div className="flex flex-col gap-4">
