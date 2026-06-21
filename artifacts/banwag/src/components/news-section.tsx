@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { User } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { type ArticleData } from "@/components/article-modal";
@@ -62,7 +62,7 @@ Graphics by: Krystel Carpentero`
   {
     id: 3,
     title: "This world is nothing without you",
-    category: "EDITORIAL",
+    category: "FEATURE",
     excerpt: "Who am I without the women in my life? A reflection on the value, resilience, and worth of every woman.",
     author: "Gwen S. Epe",
     date: "March 8, 2026",
@@ -97,7 +97,7 @@ By: Gwen S. Epe`
     date: "2026",
     image: eicImg,
     color: "from-indigo-900 to-slate-900",
-    content: `First and foremost, to St. Michael's College of Iligan, Inc., my deepest and most heartfelt gratitude. Thank you for becoming more than just an institution, for being a place where silent dreams are given a chance to grow. I came into this space unsure, hesitant, and full of doubt, yet you allowed me to stay, to learn, and to slowly become someone I never thought I could be. You gave me more than opportunities—you gave me trust, you gave me space, and most importantly, you gave me belief.
+    content: `First and foremost, to St. Michael's College of Iligan, Inc., my deepest and most heartfelt gratitude. Thank you for becoming more than just an institution, for being a place where silent dreams are given a chance to grow. I came into this space unsure, hesitant, and full of doubt, yet you allowed me to stay, to learn, and to slowly become someone I never thought I could be.
 
 I did not begin as a writer, nor as an official member of the publication. I started as someone who simply stayed; someone who found comfort in a small office, who helped in quiet ways, who chose to be present even when I felt like I did not belong. What I thought was just passing time slowly turned into purpose.
 
@@ -130,33 +130,18 @@ A true Michaelite exemplifying the values of Faith, Excellence, and Service.
 
 Photo Credits: MISS BURU-UN 2026
 By: Avin Godson Uy`
-  },
-  {
-    id: 6,
-    title: "BANWAG Wins Best Campus Publication Award",
-    category: "ACHIEVEMENT",
-    excerpt: "The editorial team's dedication to truth and quality journalism was recognized among peers at the Regional Press Conference.",
-    author: "Editorial Board",
-    date: "2025",
-    image: undefined,
-    color: "from-amber-900 to-slate-900",
-    content: `The Banwag Publication has been awarded Best Campus Publication at the Regional Campus Press Conference, recognizing our team's outstanding commitment to quality, truth, and student-centered journalism.
-
-This recognition belongs to every student who has contributed to our pages — every late night spent editing, every story chased, every photograph taken.
-
-We accept this award not as a final destination, but as a reminder of the standard we hold ourselves to. We will continue to serve the SMC community with honesty and dedication.
-
-Thank you to our moderator, our advisers, and the entire SMC administration for their unwavering support.`
   }
 ];
 
 function SectionHeader({ title }: { title: string }) {
   return (
-    <div className="flex items-center w-full mb-8">
-      <div className="bg-primary text-primary-foreground px-6 py-2 font-black text-xl tracking-wider uppercase shrink-0">
+    <div className="flex items-center w-full mb-8 gap-4">
+      <div className="bg-gradient-to-r from-amber-400 to-yellow-500 text-black px-8 py-2.5 font-black text-lg tracking-wider uppercase rounded-full shadow-md shrink-0 flex items-center gap-2">
+        <span>★</span>
         {title}
+        <span>★</span>
       </div>
-      <div className="h-1 bg-primary w-full flex-grow"></div>
+      <div className="h-0.5 bg-gradient-to-r from-amber-400 to-transparent flex-grow rounded-full"></div>
     </div>
   );
 }
@@ -166,19 +151,6 @@ type NewsSectionProps = {
 };
 
 export default function NewsSection({ onOpenArticle }: NewsSectionProps) {
-  const [highlightedId, setHighlightedId] = useState<number | null>(null);
-
-  useEffect(() => {
-    const handleLucky = () => {
-      const randomId = newsArticles[Math.floor(Math.random() * newsArticles.length)].id;
-      setHighlightedId(randomId);
-      setTimeout(() => setHighlightedId(null), 2000);
-    };
-
-    window.addEventListener("feeling-lucky", handleLucky);
-    return () => window.removeEventListener("feeling-lucky", handleLucky);
-  }, []);
-
   return (
     <section>
       <SectionHeader title="LATEST STORIES" />
@@ -189,8 +161,7 @@ export default function NewsSection({ onOpenArticle }: NewsSectionProps) {
             key={article.id}
             onClick={() => onOpenArticle(article)}
             className={cn(
-              "group flex flex-col bg-card rounded-xl overflow-hidden border border-border shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1 cursor-pointer",
-              highlightedId === article.id && "ring-4 ring-primary ring-offset-2 animate-pulse"
+              "group flex flex-col bg-card rounded-xl overflow-hidden border border-border shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1 cursor-pointer"
             )}
             data-testid={`news-card-${article.id}`}
           >
